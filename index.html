@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Query Parameter Example</title>
+    <script>
+      function addParameter() {
+        const paramDiv = document.createElement("div");
+        paramDiv.innerHTML = `
+                <input type="text" name="key" placeholder="Parameter Key">
+                <input type="text" name="value" placeholder="Parameter Value">
+                <button onclick="removeParameter(this)">Remove</button>
+            `;
+        document.getElementById("params").appendChild(paramDiv);
+      }
+
+      function removeParameter(button) {
+        button.parentElement.remove();
+      }
+
+      function generateLink() {
+        const params = document.getElementById("params").children;
+        let queryString = "";
+        for (let i = 0; i < params.length; i++) {
+          const key = params[i].querySelector('input[name="key"]').value;
+          const value = params[i].querySelector('input[name="value"]').value;
+          if (key && value) {
+            queryString += `${encodeURIComponent(key)}=${encodeURIComponent(
+              value
+            )}&`;
+          }
+        }
+        // Remove the trailing '&'
+        queryString = queryString.slice(0, -1);
+        const link = `query_handler.php?${queryString}`;
+        document.getElementById("resultLink").href = link;
+        document.getElementById("resultLink").innerText = link;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Query Parameter Example</h1>
+    <div id="params">
+      <div>
+        <input type="text" name="key" placeholder="Parameter Key" />
+        <input type="text" name="value" placeholder="Parameter Value" />
+      </div>
+    </div>
+    <button onclick="addParameter()">Add Parameter</button>
+    <button onclick="generateLink()">Generate Link</button>
+
+    <h2>Generated Link:</h2>
+    <a id="resultLink" href="#">query_handler.php</a>
+
+    <h2>Predefined Links:</h2>
+    <ul>
+      <li>
+        <a href="query_handler.php?name=John&age=25">Link 1: John, Age 25</a>
+      </li>
+      <li>
+        <a href="query_handler.php?city=NewYork&country=USA"
+          >Link 2: New York, USA</a
+        >
+      </li>
+      <li>
+        <a href="query_handler.php?name=Jane&age=30&city=LosAngeles"
+          >Link 3: Jane, Age 30, Los Angeles</a
+        >
+      </li>
+    </ul>
+  </body>
+</html>
